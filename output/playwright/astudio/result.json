@@ -1,0 +1,73 @@
+{
+  "sources": [
+    {
+      "id": "A",
+      "code": "K-584",
+      "quote": "若函数 f 在闭区间 [a,b] 上连续，在开区间 (a,b) 内可导，则存在 c 属于 (a,b)，使得 f'(c) = ( f(b) − f(a) ) / ( b − a )。"
+    },
+    {
+      "id": "B",
+      "code": "T-319",
+      "quote": "我的解答：曲线在整个闭区间上连续，因此可直接使用拉格朗日中值定理。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "拉格朗日中值定理",
+      "sourceIds": ["A"]
+    },
+    {
+      "id": "c2",
+      "title": "闭区间连续",
+      "sourceIds": ["A", "B"]
+    },
+    {
+      "id": "c3",
+      "title": "开区间可导",
+      "sourceIds": ["A"]
+    },
+    {
+      "id": "c4",
+      "title": "直接应用中值定理",
+      "sourceIds": ["B"]
+    }
+  ],
+  "edges": [
+    {
+      "source": "A",
+      "target": "c1",
+      "label": "陈述定理"
+    },
+    {
+      "source": "A",
+      "target": "c2",
+      "label": "前提条件"
+    },
+    {
+      "source": "A",
+      "target": "c3",
+      "label": "前提条件"
+    },
+    {
+      "source": "B",
+      "target": "c2",
+      "label": "仅确认连续"
+    },
+    {
+      "source": "B",
+      "target": "c4",
+      "label": "得出主张"
+    },
+    {
+      "source": "c4",
+      "target": "c1",
+      "label": "试图套用"
+    }
+  ],
+  "diagnosis": {
+    "supported": false,
+    "reason": "B 的推理不成立，存在错误：f(x)=|x−3| 在开区间 (2,5) 内 x=3 处不可导，而拉格朗日中值定理要求函数在开区间 (a,b) 内可导；仅凭闭区间连续不能直接使用该定理。",
+    "sourceIds": ["A", "B"]
+  }
+}

@@ -1,0 +1,9 @@
+.mcp-env/
+.venv/
+.mcp.json
+.env*
+__pycache__/
+*.dpapi
+*.livecanvas
+*.mp4
+*.zip
